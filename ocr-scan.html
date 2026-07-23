@@ -1,0 +1,81 @@
+<header class="app-header">
+  <div class="header-top">
+    <div>
+      <div class="header-title">Scanner BBM Pertamina</div>
+      <div class="header-subtitle">Verifikasi Surat Pengantar Pengiriman</div>
+    </div>
+    <i data-lucide="fuel" style="width: 24px; height: 24px;"></i>
+  </div>
+</header>
+
+<main class="content-body">
+  <!-- Upload Card -->
+  <div class="card">
+    <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-icon">
+        <i data-lucide="camera" style="width: 20px; height: 20px;"></i>
+      </div>
+      <div class="upload-text">Ambil Foto / Unggah Dokumen</div>
+      <div class="upload-hint">Format JPG, PNG (Max 5MB)</div>
+      <img id="imagePreview" class="preview-thumb" alt="Preview Dokumen">
+    </div>
+    <input type="file" id="fileInput" accept="image/*">
+  </div>
+
+  <!-- Status OCR Banner -->
+  <div id="statusCard" class="status-card status-idle">
+    <div id="spinner" class="spinner"></div>
+    <i id="statusIcon" data-lucide="info" style="width: 18px; height: 18px;"></i>
+    <span id="statusText">Siap memindai dokumen. Silakan unggah foto.</span>
+  </div>
+
+  <!-- Form Verifikasi Data OCR -->
+  <form id="verifyForm" class="card form-grid fade-in" style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 2px;">
+      Hasil Pemindaian OCR
+    </div>
+
+    <div class="form-grid">
+      <!-- Field No SO (Diusulkan Penambahan Sesuai Flow SO/LO Monitoring) -->
+      <div class="input-group full-width">
+        <span class="input-label">No. SO / SA</span>
+        <input type="text" id="noSo" class="input-control" placeholder="-">
+      </div>
+
+      <div class="input-group">
+        <span class="input-label">No. Polisi</span>
+        <input type="text" id="noPolisi" class="input-control" placeholder="-">
+      </div>
+
+      <div class="input-group">
+        <span class="input-label">No. LO</span>
+        <input type="text" id="noLo" class="input-control" placeholder="-">
+      </div>
+
+      <div class="input-group full-width">
+        <span class="input-label">Nama Pengemudi</span>
+        <input type="text" id="driver" class="input-control" placeholder="-">
+      </div>
+
+      <div class="input-group">
+        <span class="input-label">Produk</span>
+        <input type="text" id="produk" class="input-control" placeholder="-">
+      </div>
+
+      <div class="input-group">
+        <span class="input-label">Jumlah (KL)</span>
+        <input type="text" id="jumlah" class="input-control" placeholder="-">
+      </div>
+
+      <div class="input-group full-width">
+        <span class="input-label">Tgl & Jam Pengiriman</span>
+        <input type="text" id="tanggal" class="input-control" placeholder="-">
+      </div>
+    </div>
+
+    <button type="button" id="btnSaveLo" class="btn-submit">
+      <i data-lucide="check-circle-2" style="width: 20px; height: 20px;"></i>
+      Simpan Data Verifikasi
+    </button>
+  </form>
+</main>
